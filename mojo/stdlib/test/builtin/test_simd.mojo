@@ -2534,6 +2534,20 @@ def test_hash() raises:
     assert_equal(hash(float_simd), float_hash)
 
 
+def test_hash_negative_zero_simd() raises:
+    var float16_1 = SIMD[DType.float16, 4](0.0, 0.0, -0.0, -0.0)
+    var float16_2 = SIMD[DType.float16, 4](0.0, -0.0, 0.0, -0.0)
+    var float32_1 = SIMD[DType.float32, 4](0.0, 0.0, -0.0, -0.0)
+    var float32_2 = SIMD[DType.float32, 4](0.0, -0.0, 0.0, -0.0)
+    var float64_1 = SIMD[DType.float64, 4](0.0, 0.0, -0.0, -0.0)
+    var float64_2 = SIMD[DType.float64, 4](0.0, -0.0, 0.0, -0.0)
+
+    # -0.0 == 0.0, so they must produce the same hash value.
+    assert_equal(hash(float16_1), hash(float16_2))
+    assert_equal(hash(float32_1), hash(float32_2))
+    assert_equal(hash(float64_1), hash(float64_2))
+
+
 def test_reduce_bitwise_ops() raises:
     # Test reduce_and
     var all_ones = SIMD[DType.uint8, 4](0xFF, 0xFF, 0xFF, 0xFF)

@@ -2120,7 +2120,13 @@ struct SIMD[dtype: DType, length: SIMDLength](
         Args:
             hasher: The hasher instance.
         """
-        hasher._update_with_simd(self)
+        comptime if Self.dtype.is_floating_point():
+            # -0.0 == 0.0 but they have different bit patterns. Normalize
+            # -0.0 to 0.0 so that equal values always produce the same hash,
+            # satisfying the contract: a == b => hash(a) == hash(b).
+            hasher._update_with_simd(self.eq(0).select(Self(0), self))
+        else:
+            hasher._update_with_simd(self)
 
     @always_inline
     def __ceildiv__(self, denominator: Self) -> Self:

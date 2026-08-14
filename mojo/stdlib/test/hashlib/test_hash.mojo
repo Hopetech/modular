@@ -127,6 +127,13 @@ def test_hash_simd() raises:
     )
 
 
+def test_hash_negative_zero() raises:
+    # -0.0 == 0.0, so they must produce the same hash value.
+    assert_equal(hash(Float16(0.0)), hash(Float16(-0.0)))
+    assert_equal(hash(Float32(0.0)), hash(Float32(-0.0)))
+    assert_equal(hash(Float64(0.0)), hash(Float64(-0.0)))
+
+
 def test_issue_31111() raises:
     _ = hash(Int(1))
 
